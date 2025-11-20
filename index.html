@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisah Hijau: Buku Cerita Lingkungan (Pop-up)</title>
+    
+    <style>
+        /* CSS Dasar untuk Responsivitas dan Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        header {
+            background-color: #4CAF50; /* Hijau alam */
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            padding: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+        .story-card {
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer; /* Menandakan elemen bisa diklik */
+        }
+        .story-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .story-content {
+            padding: 15px;
+        }
+        .story-content h3 {
+            color: #388E3C;
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        .read-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #2196F3;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-weight: bold;
+            border: none; /* Tombol pop-up */
+            cursor: pointer;
+        }
+
+        /* --- CSS untuk Modal (Pop-up) --- */
+        .modal {
+            display: none; /* Tersembunyi secara default */
+            position: fixed;
+            z-index: 1000; /* Pastikan di atas semua elemen lain */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8); /* Background gelap transparan */
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; /* Jarak dari atas dan pusatkan */
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%; /* Lebar di HP */
+            max-width: 450px; /* Lebar maksimal */
+            position: relative;
+        }
+        .modal-content h2 {
+            color: #388E3C;
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .modal-content p {
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 5px;
+            right: 15px;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Responsivitas untuk Modal */
+        @media screen and (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                margin: 5% auto; /* Lebih dekat ke atas di HP */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Kisah Lingkungan Kita</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="story-card">
+            <img src="cover1.jpg" alt="Cover Petualangan Si Penanam Pohon">
+            <div class="story-content">
+                <h3>**1. PETUALANGAN SI PENANAM POHON**</h3>
+                <p>Kisah tentang Adi yang menemukan keajaiban menanam pohon dan bagaimana ia mengubah desanya menjadi hijau.</p>
+                <button class="read-button" onclick="openModal('story1')">Baca Cerita Ini!</button>
+            </div>
+        </div>
+
+        <div class="story-card">
+            <img src="cover2.jpg" alt="Cover Rahasia Tong Sampah Pintar">
+            <div class="story-content">
+                <h3>2. RAHASIA TONG SAMPAH PINTAR</h3>
+                <p>Pelajari cara memilah sampah bersama Tini dan teman-teman botol plastiknya yang ingin didaur ulang.</p>
+                <button class="read-button" onclick="openModal('story2')">Baca Cerita Ini</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="story1" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('story1')">&times;</span>
+            <h2>PETUALANGAN SI PENANAM POHON</h2>
+            <p>
+                Di sebuah desa yang mulai gersang, hiduplah seorang anak bernama Adi. Setiap hari, Adi melihat pohon-pohon mati karena kekeringan. Ia merasa sedih dan berjanji akan melakukan sesuatu. Suatu hari, ia menemukan bibit pohon kecil di belakang rumahnya.
+            </p>
+            <p>
+                Dengan tekun, Adi menyirami dan merawat bibit itu. Setelah beberapa bulan, bibit itu tumbuh menjadi pohon kecil yang rindang. Melihat keberhasilan Adi, warga desa ikut termotivasi. Mereka mulai menanam pohon di sekitar desa. Tak lama kemudian, desa yang tadinya gersang berubah menjadi hijau dan sejuk. Adi membuktikan bahwa satu tindakan kecil bisa membawa perubahan besar bagi lingkungan.
+            </p>
+        </div>
+    </div>
+
+    <div id="story2" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('story2')">&times;</span>
+            <h2>RAHASIA TONG SAMPAH PINTAR</h2>
+            <p>
+                Tini adalah anak yang suka kebersihan. Ia punya tiga sahabat di halaman rumah: Tong Hijau, Tong Kuning, dan Tong Biru. Tong-tong itu mengajari Tini sebuah rahasia. Tong Kuning hanya mau menerima botol plastik dan kaleng (sampah daur ulang). Tong Hijau hanya mau menerima sisa makanan dan daun (sampah organik). Sedangkan Tong Biru menerima sisa kertas dan kardus.
+            </p>
+            <p>
+                Suatu sore, Tini mengadakan pesta kecil. Setelah pesta selesai, ia memilah semua sampah dengan benar, memasukkannya ke tong yang sesuai. Tong-tong sampah itu tersenyum lebar. Mereka berbisik, "Terima kasih, Tini! Sekarang kami bisa bertransformasi menjadi benda baru dan tidak mencemari Bumi!"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk membuka modal berdasarkan ID
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            // Matikan scroll body saat modal terbuka
+            document.body.style.overflow = "hidden";
+        }
+
+        // Fungsi untuk menutup modal berdasarkan ID
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            // Aktifkan kembali scroll body
+            document.body.style.overflow = "auto";
+        }
+
+        // Tutup modal jika user mengklik di luar area modal
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
+
+</body>
+</html>
